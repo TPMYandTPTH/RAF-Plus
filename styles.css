@@ -1,0 +1,249 @@
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --dark-color: #1a252f;
+  --light-color: #f8f9fa;
+  --gray-color: #6c757d;
+  --white: #fff;
+  --black: #212529;
+}
+
+/* Base Layout */
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background-color: #4b4c6A;
+  color: var(--white);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 600px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding-top: 10px;
+}
+
+/* Logo */
+.logo {
+  max-width: 180px;
+  height: auto;
+  filter: grayscale(100%);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+.logo:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* === Banner Section === */
+.banner-section {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.banner-image {
+  max-width: 100%;
+  height: auto;
+  margin-left: 10px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.banner-text {
+  margin-top: 20px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Shared floating effect for banner and card */
+.banner-text:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.banner-title {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.banner-details {
+  color: var(--light-color);
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  line-height: 1.6;
+}
+
+
+/* Glassy Card */
+.card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07); /* less opaque for more visibility */
+  backdrop-filter: blur(6px); /* ↓ less blur so image shows through */
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--white);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.1); /* subtle highlight on hover */
+}
+
+/* Ensure all text is light */
+.card * {
+  color: #ffffff !important;
+}
+
+/* 🔹 Common Input Styling */
+.form-control,
+.form-select {
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff !important;
+  transition: all 0.3s ease;
+  box-shadow: none !important;
+  backdrop-filter: blur(8px);
+}
+
+/* 🔹 Placeholder styling */
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 🔹 Text Input (remove dropdown icon) */
+.form-control {
+  appearance: none;
+  background-image: none !important;
+}
+
+/* 🔹 Dropdown Select (add icon only here) */
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5H3z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+
+/* 🔹 Hover and Focus states */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px rgba(52, 152, 219, 0.6);
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+}
+
+/* 🔹 Dropdown menu colors */
+select option {
+  background-color: #2f3048;
+  color: #ffffff;
+}
+select option:hover {
+  background-color: #4b4c6A;
+}
+
+.btn-primary {
+  padding: 10px 25px;
+  background: white;
+  border: none;
+  color: #4b4c6A !important;
+  font-weight: 700;              /* Bold text */
+  text-transform: uppercase;     /* Make all letters uppercase */
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;     /* Smooth hover effect */
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active {
+  background: white !important;
+  color: #4b4c6A !important;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+  border: none;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.btn-primary:disabled {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: none;
+  color: rgba(75, 76, 106, 0.6) !important;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Validation */
+.is-invalid {
+  border-color: #ff6b6b !important;
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.6);
+}
+.invalid-feedback {
+  display: none;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  color: #ffb3b3;
+}
+.is-invalid + .invalid-feedback {
+  display: block;
+}
+
+/* Footer */
+footer {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: var(--white);
+  padding: 2rem 0;
+  margin-top: auto;
+  backdrop-filter: blur(10px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  .logo {
+    max-width: 140px;
+  }
+}
+@media (max-width: 576px) {
+  .container {
+    padding: 15px;
+  }
+  .btn {
+    padding: 10px 20px;
+  }
+}
